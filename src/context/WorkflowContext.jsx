@@ -16,16 +16,16 @@ const defaultParallelState = {
 };
 
 const DEFAULT_FILES = [
-  { id: '1', name: 'شواهد_سورة_البقرة.xlsx', type: 'review', date: '2023-10-15', status: 'قيد المراجعة', color: 'bg-amber-100 text-amber-800 border-amber-200', currentStage: 'coordinator', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState },
-  { id: '2', name: 'ألفاظ_غريب_القرآن.xlsx', type: 'review', date: '2023-10-12', status: 'محتاج تعديل', color: 'bg-rose-50 text-rose-600 border-rose-100', currentStage: 'observer', history: [{ action: 'reject', reason: 'يوجد خطأ في المنهجية المتبعة.' }], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'rejected' },
-  { id: '3', name: 'جذور_حرف_الألف.xlsx', type: 'evidence', date: '2023-10-10', status: 'ملف صحيح', color: 'bg-emerald-100 text-emerald-800 border-emerald-200', currentStage: 'coordinator', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState },
-  { id: '4', name: 'تحليل الشاهد النحوي لقوله تعالى', type: 'review', date: '2023-10-14', status: 'موزع للجان', color: 'bg-blue-100 text-blue-800 border-blue-200', currentStage: 'l3', history: [], uploadedBy: 'الراصد 2', ...defaultParallelState, level2_status: 'approved' },
-  { id: '5', name: 'إعادة ضبط عزو الشاهد رقم 104', type: 'evidence', date: '2023-10-16', status: 'موزع للجان', color: 'bg-blue-100 text-blue-800 border-blue-200', currentStage: 'l3', history: [], uploadedBy: 'الراصد 3', ...defaultParallelState, level2_status: 'approved', level3_correction_status: 'approved' },
-  { id: '6', name: 'تصحيح طبعة كتاب تسهيل الفوائد', type: 'books', date: '2023-10-17', status: 'موزع للجان', color: 'bg-blue-100 text-blue-800 border-blue-200', currentStage: 'l3', history: [], uploadedBy: 'الراصد 4', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved' },
-  { id: '7', name: 'حزمة الشواهد المجمعة (الربع الأول)', type: 'review', date: '2023-10-20', status: 'تم التدقيق', color: 'bg-emerald-100 text-emerald-800 border-emerald-200', currentStage: 'auditor', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved' },
-  { id: '8', name: 'التحكيم العلمي لملف شواهد مجاز القرآن', type: 'review', date: '2023-10-22', status: 'موزع للجان العليا', color: 'bg-blue-100 text-blue-800 border-blue-200', currentStage: 'l5', history: [], uploadedBy: 'الراصد 2', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved' },
-  { id: '9', name: 'المسودة النهائية المعتمدة لشواهد الجزء الأول', type: 'books', date: '2023-10-25', status: 'موزع للجان العليا', color: 'bg-blue-100 text-blue-800 border-blue-200', currentStage: 'l5', history: [], uploadedBy: 'الراصد 4', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved', level5_final_status: 'approved' },
-  { id: '10', name: 'مجلد المعجم التاريخي (حرف الألف)', type: 'review', date: '2023-11-01', status: 'معتمد', color: 'bg-emerald-100 text-emerald-800 border-emerald-200', currentStage: 'general_supervisor', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved', level5_scientific_status: 'approved', level5_final_status: 'approved' },
+  { id: '1', name: 'شواهد_سورة_البقرة.xlsx', type: 'review', date: '2023-10-15', status: 'قيد المراجعة', color: 'bg-[#FEF3C7] dark:bg-amber-950/40 text-[#B45309] dark:text-amber-400 border-amber-200 dark:border-amber-800/60', currentStage: 'coordinator', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState },
+  { id: '2', name: 'ألفاظ_غريب_القرآن.xlsx', type: 'review', date: '2023-10-12', status: 'محتاج تعديل', color: 'bg-[#FEE2E2] dark:bg-red-950/40 text-[#DC2626] dark:text-red-400 border-red-200 dark:border-red-800/60', currentStage: 'observer', history: [{ action: 'reject', reason: 'يوجد خطأ في المنهجية المتبعة.' }], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'rejected' },
+  { id: '3', name: 'جذور_حرف_الألف.xlsx', type: 'evidence', date: '2023-10-10', status: 'ملف صحيح', color: 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60', currentStage: 'coordinator', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState },
+  { id: '4', name: 'تحليل الشاهد النحوي لقوله تعالى', type: 'review', date: '2023-10-14', status: 'موزع للجان', color: 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60', currentStage: 'l3', history: [], uploadedBy: 'الراصد 2', ...defaultParallelState, level2_status: 'approved' },
+  { id: '5', name: 'إعادة ضبط عزو الشاهد رقم 104', type: 'evidence', date: '2023-10-16', status: 'موزع للجان', color: 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60', currentStage: 'l3', history: [], uploadedBy: 'الراصد 3', ...defaultParallelState, level2_status: 'approved', level3_correction_status: 'approved' },
+  { id: '6', name: 'تصحيح طبعة كتاب تسهيل الفوائد', type: 'books', date: '2023-10-17', status: 'موزع للجان', color: 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60', currentStage: 'l3', history: [], uploadedBy: 'الراصد 4', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved' },
+  { id: '7', name: 'حزمة الشواهد المجمعة (الربع الأول)', type: 'review', date: '2023-10-20', status: 'تم التدقيق', color: 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60', currentStage: 'auditor', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved' },
+  { id: '8', name: 'التحكيم العلمي لملف شواهد مجاز القرآن', type: 'review', date: '2023-10-22', status: 'موزع للجان العليا', color: 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60', currentStage: 'l5', history: [], uploadedBy: 'الراصد 2', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved' },
+  { id: '9', name: 'المسودة النهائية المعتمدة لشواهد الجزء الأول', type: 'books', date: '2023-10-25', status: 'موزع للجان العليا', color: 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60', currentStage: 'l5', history: [], uploadedBy: 'الراصد 4', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved', level5_final_status: 'approved' },
+  { id: '10', name: 'مجلد المعجم التاريخي (حرف الألف)', type: 'review', date: '2023-11-01', status: 'معتمد', color: 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60', currentStage: 'general_supervisor', history: [], uploadedBy: 'الراصد 1', ...defaultParallelState, level2_status: 'approved', level3_review_status: 'approved', level3_correction_status: 'approved', level4_status: 'approved', level5_scientific_status: 'approved', level5_final_status: 'approved' },
 ];
 
 export function WorkflowProvider({ children }) {
@@ -55,7 +55,9 @@ export function WorkflowProvider({ children }) {
         let updates = {
           currentStage: nextStage,
           status: nextStage === 'l3' || nextStage === 'l5' ? 'موزع للجان' : 'مقبول وتم التمرير',
-          color: nextStage === 'l3' || nextStage === 'l5' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          color: nextStage === 'l3' || nextStage === 'l5'
+            ? 'bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-[#818CF8] border-indigo-200 dark:border-indigo-800/60'
+            : 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60'
         };
 
         if (nextStage === 'l3') {
@@ -80,7 +82,7 @@ export function WorkflowProvider({ children }) {
         let updates = {
           currentStage: prevStage,
           status: 'محتاج تعديل',
-          color: 'bg-rose-50 text-rose-600 border-rose-100',
+          color: 'bg-[#FEE2E2] dark:bg-red-950/40 text-[#DC2626] dark:text-red-400 border-red-200 dark:border-red-800/60',
           history: [{ action: 'reject', reason }, ...f.history]
         };
 
@@ -105,7 +107,7 @@ export function WorkflowProvider({ children }) {
         if (next.level3_review_status === 'approved' && next.level3_correction_status === 'approved') {
           next.currentStage = 'auditor';
           next.status = 'مكتمل وتم تمريره للتدقيق';
-          next.color = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          next.color = 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60';
           next.level4_status = 'pending'; // Reset auditor status for new arrival
         }
       } else if (level === 'l5') {
@@ -115,7 +117,7 @@ export function WorkflowProvider({ children }) {
         if (next.level5_scientific_status === 'approved' && next.level5_final_status === 'approved') {
           next.currentStage = 'general_supervisor';
           next.status = 'معتمد ونهائي';
-          next.color = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          next.color = 'bg-[#DCFCE7] dark:bg-emerald-950/40 text-[#15803D] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/60';
         }
       }
       return next;

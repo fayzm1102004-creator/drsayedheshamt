@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, TableProperties, UploadCloud, Plus, Trash2, CheckCircle, Search, FileEdit, Pencil } from 'lucide-react';
+import { TableProperties, UploadCloud, Plus, Trash2, CheckCircle, Search, FileEdit, Pencil } from 'lucide-react';
 
 export default function ObserverView() {
   const [activeTab, setActiveTab] = useState('draft'); // 'draft' or 'table'
@@ -40,11 +40,6 @@ export default function ObserverView() {
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
-  };
-
-  const handleLibraryClick = () => {
-    window.open('https://shamela.ws/', '_blank', 'noopener,noreferrer');
-    setActiveTab('draft');
   };
 
   const handleSendToTable = () => {
@@ -103,20 +98,18 @@ export default function ObserverView() {
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-20 sm:top-24 lg:top-28 left-1/2 -translate-x-1/2 z-50 bg-emerald-950/90 text-amber-400 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full border border-amber-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.3)] backdrop-blur-md flex items-center gap-2 sm:gap-3 animate-in slide-in-from-top-4 max-w-[90vw]">
-          <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+        <div className="fixed top-20 sm:top-24 lg:top-28 left-1/2 -translate-x-1/2 z-50 bg-[#0F172A] dark:bg-[#1E293B] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full border border-slate-700 shadow-xl backdrop-blur-md flex items-center gap-2 sm:gap-3 animate-in slide-in-from-top-4 max-w-[90vw]">
+          <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#22C55E] shrink-0" />
           <span className="font-bold text-xs sm:text-sm truncate">{toastMessage}</span>
         </div>
       )}
 
       {/* ─── Header Section ─── */}
-      <div className="bg-gradient-to-br from-white/95 to-[#f8f5ec]/95 dark:bg-slate-900/90 backdrop-blur-3xl rounded-2xl sm:rounded-3xl lg:rounded-[2rem] shadow-[0_15px_40px_rgba(6,78,59,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)] border border-[#d4af37]/40 dark:border-slate-800 border-t-[4px] border-t-[#064e3b] dark:border-t-amber-500 p-5 sm:p-7 lg:p-10 relative overflow-hidden transition-colors duration-500">
-        <div className="absolute top-0 right-0 w-40 sm:w-64 h-40 sm:h-64 bg-[#d4af37]/10 dark:bg-amber-500/10 rounded-full blur-[60px] pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-48 sm:w-80 h-48 sm:h-80 bg-[#064e3b]/5 dark:bg-emerald-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+      <div className="bg-white dark:bg-[#151E32] rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 dark:border-[#26334D] border-t-4 border-t-[#4F46E5] dark:border-t-[#6366F1] p-5 sm:p-7 lg:p-10 relative overflow-hidden transition-colors duration-300">
         
-        <div className="relative z-10 text-center mb-6 sm:mb-8 lg:mb-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-2 sm:mb-3 text-[#064e3b] dark:text-amber-400 font-['Aref_Ruqaa']">إرسالية رصد (3)</h2>
-          <p className="text-xs sm:text-sm text-[#064e3b]/70 dark:text-slate-400 font-bold">المسار التقني لرصد الشاهد ومعالجته ورفعه</p>
+        <div className="relative z-10 text-center mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-2 text-[#0F172A] dark:text-[#F8FAFC] font-['Aref_Ruqaa']">إرسالية رصد (3)</h2>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">المسار التقني لرصد الشاهد ومعالجته ورفعه</p>
         </div>
 
         {/* ─── The 3 Main Action Buttons ─── */}
@@ -124,97 +117,105 @@ export default function ObserverView() {
 
           <button 
             onClick={() => setActiveTab('draft')}
-            className={`flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl border-2 transition-all duration-300 group shadow-sm hover:shadow-[0_10px_30px_rgba(6,78,59,0.15)] dark:hover:shadow-[0_10px_30px_rgba(245,158,11,0.1)] ${
+            className={`flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-7 rounded-xl sm:rounded-2xl border-2 transition-all duration-200 group ${
               activeTab === 'draft'
-              ? 'bg-amber-50/50 dark:bg-slate-800 border-amber-400 dark:border-amber-500/50' 
-              : 'bg-white/50 dark:bg-slate-900/50 border-transparent dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-500/30'
+              ? 'bg-[#4F46E5]/5 dark:bg-[#6366F1]/15 border-[#4F46E5] dark:border-[#6366F1] shadow-sm' 
+              : 'bg-[#F8FAFC] dark:bg-[#0B1120]/50 border-slate-200 dark:border-[#26334D] hover:border-[#4F46E5]/50 dark:hover:border-[#6366F1]/50'
             }`}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full bg-[#064e3b]/5 dark:bg-slate-800 flex items-center justify-center sm:mb-4 group-hover:scale-110 group-hover:bg-[#064e3b] dark:group-hover:bg-amber-500 transition-all duration-300 shrink-0">
-              <FileEdit className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#064e3b] dark:text-amber-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors" />
+            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center sm:mb-3 transition-all duration-200 shrink-0 ${
+              activeTab === 'draft'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-[#4F46E5]/10 dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#818CF8] group-hover:bg-[#4F46E5] group-hover:text-white'
+            }`}>
+              <FileEdit className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
             <div className="text-right sm:text-center">
-              <span className="font-bold text-base sm:text-lg text-[#064e3b] dark:text-amber-50 block">مسودة المعالجة</span>
-              <span className="text-[11px] sm:text-xs text-[#064e3b]/60 dark:text-slate-500 mt-1 sm:mt-2 block">أولاً: طلب الشاهد ومعالجته</span>
+              <span className="font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#F8FAFC] block">مسودة المعالجة</span>
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 block">أولاً: طلب الشاهد ومعالجته</span>
             </div>
           </button>
 
           <button 
             onClick={() => setActiveTab('table')}
-            className={`flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl border-2 transition-all duration-300 group shadow-sm hover:shadow-[0_10px_30px_rgba(6,78,59,0.15)] dark:hover:shadow-[0_10px_30px_rgba(245,158,11,0.1)] ${
+            className={`flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-7 rounded-xl sm:rounded-2xl border-2 transition-all duration-200 group ${
               activeTab === 'table' 
-              ? 'bg-amber-50/50 dark:bg-slate-800 border-amber-400 dark:border-amber-500/50' 
-              : 'bg-white/50 dark:bg-slate-900/50 border-transparent dark:border-slate-800 hover:border-amber-300 dark:hover:border-amber-500/30'
+              ? 'bg-[#4F46E5]/5 dark:bg-[#6366F1]/15 border-[#4F46E5] dark:border-[#6366F1] shadow-sm' 
+              : 'bg-[#F8FAFC] dark:bg-[#0B1120]/50 border-slate-200 dark:border-[#26334D] hover:border-[#4F46E5]/50 dark:hover:border-[#6366F1]/50'
             }`}
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full bg-[#064e3b]/5 dark:bg-slate-800 flex items-center justify-center sm:mb-4 group-hover:scale-110 group-hover:bg-[#064e3b] dark:group-hover:bg-amber-500 transition-all duration-300 relative shrink-0">
-              <TableProperties className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#064e3b] dark:text-amber-400 group-hover:text-white dark:group-hover:text-slate-900 transition-colors" />
+            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center sm:mb-3 transition-all duration-200 relative shrink-0 ${
+              activeTab === 'table'
+              ? 'bg-[#4F46E5] text-white shadow-sm'
+              : 'bg-[#4F46E5]/10 dark:bg-[#6366F1]/20 text-[#4F46E5] dark:text-[#818CF8] group-hover:bg-[#4F46E5] group-hover:text-white'
+            }`}>
+              <TableProperties className="w-6 h-6 sm:w-7 sm:h-7" />
               {tableData.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+                <span className="absolute -top-1.5 -right-1.5 bg-[#EA580C] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
                   {tableData.length}
                 </span>
               )}
             </div>
             <div className="text-right sm:text-center">
-              <span className="font-bold text-base sm:text-lg text-[#064e3b] dark:text-amber-50 block">فتح الجدول</span>
-              <span className="text-[11px] sm:text-xs text-[#064e3b]/60 dark:text-slate-500 mt-1 sm:mt-2 block">ثانياً: يضع الراصد الشاهد موضعه</span>
+              <span className="font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#F8FAFC] block">فتح الجدول</span>
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 block">ثانياً: يضع الراصد الشاهد موضعه</span>
             </div>
           </button>
 
           <button 
             onClick={handleSubmitData}
-            className="flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-8 rounded-xl sm:rounded-2xl border-2 border-transparent bg-white/50 dark:bg-slate-900/50 dark:border-slate-800 transition-all duration-300 group shadow-sm hover:border-[#064e3b]/50 dark:hover:border-emerald-500/50 hover:shadow-[0_10px_30px_rgba(6,78,59,0.15)] dark:hover:shadow-[0_10px_30px_rgba(16,185,129,0.1)]"
+            className="flex flex-row sm:flex-col items-center sm:justify-center gap-4 sm:gap-0 p-4 sm:p-6 lg:p-7 rounded-xl sm:rounded-2xl border-2 border-orange-200 dark:border-orange-500/30 bg-orange-50/50 dark:bg-orange-950/20 hover:border-[#EA580C] hover:bg-orange-50 dark:hover:bg-orange-950/40 transition-all duration-200 group"
           >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full bg-[#064e3b]/5 dark:bg-slate-800 flex items-center justify-center sm:mb-4 group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-[#064e3b] group-hover:to-emerald-700 dark:group-hover:from-emerald-600 dark:group-hover:to-emerald-800 transition-all duration-300 shrink-0">
-              <UploadCloud className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#064e3b] dark:text-amber-400 group-hover:text-white transition-colors" />
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#EA580C] group-hover:bg-[#C2410C] text-white flex items-center justify-center sm:mb-3 transition-all duration-200 shadow-sm shrink-0">
+              <UploadCloud className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
             <div className="text-right sm:text-center">
-              <span className="font-bold text-base sm:text-lg text-[#064e3b] dark:text-amber-50 block">رفع الجدول</span>
-              <span className="text-[11px] sm:text-xs text-[#064e3b]/60 dark:text-slate-500 mt-1 sm:mt-2 block">أخيراً: رفع المنجز إلى المنسق عبر المنصة</span>
+              <span className="font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#F8FAFC] block">رفع الجدول</span>
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-1 block">أخيراً: رفع المنجز إلى المنسق عبر المنصة</span>
             </div>
           </button>
         </div>
       </div>
 
       {/* ─── Main Content Area ─── */}
-      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl lg:rounded-[2rem] border border-[#d4af37]/20 dark:border-slate-800 shadow-[0_10px_30px_rgba(0,0,0,0.02)] p-4 sm:p-6 lg:p-10 min-h-[300px] sm:min-h-[400px]">
+      <div className="bg-white dark:bg-[#151E32] rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#26334D] shadow-sm p-4 sm:p-6 lg:p-10 min-h-[300px] sm:min-h-[400px]">
         
         {/* ─── VIEW 1: DRAFTING AREA ─── */}
         {activeTab === 'draft' && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-3xl mx-auto space-y-4 sm:space-y-6">
-            <div className="flex items-center gap-3 mb-4 sm:mb-6 lg:mb-8">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-700 dark:text-amber-400 shrink-0">
+            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#4F46E5]/10 dark:bg-[#6366F1]/20 flex items-center justify-center text-[#4F46E5] dark:text-[#818CF8] shrink-0">
                 <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#064e3b] dark:text-amber-50 font-['Aref_Ruqaa']">مسودة المعالجة (خارج الجدول)</h3>
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] font-['Aref_Ruqaa']">مسودة المعالجة (خارج الجدول)</h3>
             </div>
             
             <div className="space-y-2">
-              <label className="block text-xs sm:text-sm font-bold text-[#064e3b]/80 dark:text-slate-300">اسم الكتاب / المصدر</label>
+              <label className="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">اسم الكتاب / المصدر</label>
               <input 
                 type="text" 
                 value={bookName}
                 onChange={(e) => setBookName(e.target.value)}
                 placeholder="مثال: لسان العرب"
-                className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl text-[#064e3b] dark:text-amber-50 bg-white dark:bg-slate-950 border border-[#d4af37]/40 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#064e3b]/50 focus:border-[#064e3b] dark:focus:border-amber-500 shadow-sm transition-all placeholder-slate-400 dark:placeholder-slate-600 text-sm sm:text-base"
+                className="w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC] dark:bg-[#1E293B] border border-slate-200 dark:border-[#26334D] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/25 focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:bg-white dark:focus:bg-[#151E32] transition-all placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs sm:text-sm font-bold text-[#064e3b]/80 dark:text-slate-300">الصق الشاهد هنا للتحرير والمعالجة</label>
+              <label className="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">الصق الشاهد هنا للتحرير والمعالجة</label>
               <textarea 
                 value={quoteText}
                 onChange={(e) => setQuoteText(e.target.value)}
                 placeholder="قم بنسخ الشاهد من المكتبة الشاملة ولصقه هنا لمعالجته قبل إرساله للجدول..."
                 rows={5}
-                className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg sm:rounded-xl text-[#064e3b] dark:text-amber-50 bg-white dark:bg-slate-950 border border-[#d4af37]/40 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#064e3b]/50 focus:border-[#064e3b] dark:focus:border-amber-500 shadow-sm transition-all placeholder-slate-400 dark:placeholder-slate-600 resize-y text-sm sm:text-base"
+                className="w-full px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl text-[#0F172A] dark:text-[#F8FAFC] bg-[#F8FAFC] dark:bg-[#1E293B] border border-slate-200 dark:border-[#26334D] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/25 focus:border-[#4F46E5] dark:focus:border-[#6366F1] focus:bg-white dark:focus:bg-[#151E32] transition-all placeholder-slate-400 dark:placeholder-slate-500 resize-y text-sm sm:text-base"
               />
             </div>
 
             <div className="pt-2 sm:pt-4">
               <button 
                 onClick={handleSendToTable}
-                className="w-full sm:w-auto sm:float-left bg-gradient-to-l from-[#064e3b] to-[#022c22] dark:from-amber-600 dark:to-amber-800 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold hover:shadow-[0_8px_25px_rgba(6,78,59,0.3)] dark:hover:shadow-[0_8px_25px_rgba(245,158,11,0.2)] transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm sm:text-base"
+                className="w-full sm:w-auto sm:float-left bg-[#4F46E5] hover:bg-[#4338CA] text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-sm sm:text-base"
               >
                 <Plus className="w-5 h-5" />
                 إرسال إلى جدول الرصد
@@ -227,14 +228,14 @@ export default function ObserverView() {
         {/* ─── VIEW 2: OBSERVATION TABLE ─── */}
         {activeTab === 'table' && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 sm:mb-6 lg:mb-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 sm:mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#4F46E5]/10 dark:bg-[#6366F1]/20 flex items-center justify-center text-[#4F46E5] dark:text-[#818CF8] shrink-0">
                   <TableProperties className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#064e3b] dark:text-amber-50 font-['Aref_Ruqaa']">جدول الرصد</h3>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] font-['Aref_Ruqaa']">جدول الرصد</h3>
               </div>
-              <div className="text-xs sm:text-sm font-bold text-[#064e3b]/60 dark:text-slate-400 bg-[#064e3b]/5 dark:bg-slate-800 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full">
+              <div className="text-xs sm:text-sm font-bold text-[#4F46E5] dark:text-[#818CF8] bg-[#4F46E5]/10 dark:bg-[#6366F1]/20 px-3 sm:px-4 py-1.5 rounded-full">
                 إجمالي الشواهد: {tableData.length}
               </div>
             </div>
@@ -243,72 +244,72 @@ export default function ObserverView() {
             <div className="block sm:hidden space-y-3">
               {tableData.length > 0 ? (
                 tableData.map(row => (
-                  <div key={row.id} className="bg-white dark:bg-slate-900/60 border border-[#d4af37]/20 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                  <div key={row.id} className="bg-[#F8FAFC] dark:bg-[#0B1120]/60 border border-slate-200 dark:border-[#26334D] rounded-xl p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="font-bold text-sm text-[#064e3b]/90 dark:text-amber-100 block">{row.bookName}</span>
-                        <span className="text-[10px] text-[#064e3b]/50 dark:text-slate-500 mt-0.5 block" dir="ltr">{row.timestamp}</span>
+                        <span className="font-bold text-sm text-[#0F172A] dark:text-[#F8FAFC] block">{row.bookName}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 block" dir="ltr">{row.timestamp}</span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <button 
                           onClick={() => handleEditRow(row)}
-                          className="p-1.5 text-sky-500/70 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-lg transition-colors"
+                          className="p-1.5 text-[#4F46E5] hover:bg-indigo-50 dark:text-[#818CF8] dark:hover:bg-indigo-950/40 rounded-lg transition-colors"
                           title="تعديل الشاهد"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => handleDeleteRow(row.id)}
-                          className="p-1.5 text-rose-500/70 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                          className="p-1.5 text-[#EF4444] hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 rounded-lg transition-colors"
                           title="حذف الشاهد"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
-                    <p className="text-xs text-[#064e3b]/80 dark:text-slate-300 leading-relaxed whitespace-pre-wrap border-t border-slate-100 dark:border-slate-800 pt-3">{row.quote}</p>
+                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap border-t border-slate-200 dark:border-[#26334D] pt-3">{row.quote}</p>
                   </div>
                 ))
               ) : (
-                <div className="text-center py-12 text-[#064e3b]/50 dark:text-slate-500 font-bold text-sm">
+                <div className="text-center py-12 text-slate-400 dark:text-slate-500 font-semibold text-sm">
                   الجدول فارغ. قم بطلب الشاهد من المكتبة ومعالجته في المسودة أولاً.
                 </div>
               )}
             </div>
 
             {/* ─── Desktop Table View ─── */}
-            <div className="hidden sm:block overflow-x-auto rounded-xl sm:rounded-2xl border border-[#d4af37]/20 dark:border-slate-800">
+            <div className="hidden sm:block overflow-x-auto rounded-xl border border-slate-200 dark:border-[#26334D]">
               <table className="w-full text-right text-sm sm:text-[15px] min-w-[500px]">
-                <thead className="bg-[#f8f5ec] dark:bg-slate-950/80 border-b border-[#d4af37]/30 dark:border-slate-800">
+                <thead className="bg-[#F8FAFC] dark:bg-[#1E293B] border-b border-slate-200 dark:border-[#26334D]">
                   <tr>
-                    <th className="px-4 sm:px-6 py-3 sm:py-5 text-[#064e3b] dark:text-amber-400 font-bold w-[25%]">اسم الكتاب</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-5 text-[#064e3b] dark:text-amber-400 font-bold w-[60%]">نص الشاهد المعالج</th>
-                    <th className="px-4 sm:px-6 py-3 sm:py-5 text-[#064e3b] dark:text-amber-400 font-bold text-center w-[15%]">الإجراءات</th>
+                    <th className="px-4 sm:px-6 py-3.5 text-slate-700 dark:text-slate-200 font-bold w-[25%]">اسم الكتاب</th>
+                    <th className="px-4 sm:px-6 py-3.5 text-slate-700 dark:text-slate-200 font-bold w-[60%]">نص الشاهد المعالج</th>
+                    <th className="px-4 sm:px-6 py-3.5 text-slate-700 dark:text-slate-200 font-bold text-center w-[15%]">الإجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#d4af37]/10 dark:divide-slate-800/80 bg-white/50 dark:bg-slate-900/30">
+                <tbody className="divide-y divide-slate-200 dark:divide-[#26334D] bg-white dark:bg-[#151E32]">
                   {tableData.length > 0 ? (
                     tableData.map(row => (
-                      <tr key={row.id} className="hover:bg-[#064e3b]/5 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="px-4 sm:px-6 py-3 sm:py-4">
-                          <span className="font-bold text-[#064e3b]/90 dark:text-amber-100">{row.bookName}</span>
-                          <span className="block text-[11px] text-[#064e3b]/50 dark:text-slate-500 mt-1" dir="ltr">{row.timestamp}</span>
+                      <tr key={row.id} className="hover:bg-slate-50 dark:hover:bg-[#1E293B]/50 transition-colors">
+                        <td className="px-4 sm:px-6 py-4">
+                          <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">{row.bookName}</span>
+                          <span className="block text-[11px] text-slate-500 dark:text-slate-400 mt-1" dir="ltr">{row.timestamp}</span>
                         </td>
-                        <td className="px-4 sm:px-6 py-3 sm:py-4">
-                          <p className="text-[#064e3b]/80 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{row.quote}</p>
+                        <td className="px-4 sm:px-6 py-4">
+                          <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{row.quote}</p>
                         </td>
-                        <td className="px-4 sm:px-6 py-3 sm:py-4 text-center">
+                        <td className="px-4 sm:px-6 py-4 text-center">
                           <div className="flex items-center justify-center gap-1 sm:gap-2">
                             <button 
                               onClick={() => handleEditRow(row)}
-                              className="p-1.5 sm:p-2 text-sky-500/70 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-950/50 rounded-lg transition-colors"
+                              className="p-2 text-[#4F46E5] hover:bg-indigo-50 dark:text-[#818CF8] dark:hover:bg-indigo-950/40 rounded-lg transition-colors"
                               title="تعديل الشاهد"
                             >
                               <Pencil className="w-4 h-4 sm:w-5 sm:h-5 mx-auto" />
                             </button>
                             <button 
                               onClick={() => handleDeleteRow(row.id)}
-                              className="p-1.5 sm:p-2 text-rose-500/70 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                              className="p-2 text-[#EF4444] hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 rounded-lg transition-colors"
                               title="حذف الشاهد"
                             >
                               <Trash2 className="w-4 h-4 sm:w-5 sm:h-5 mx-auto" />
@@ -319,7 +320,7 @@ export default function ObserverView() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={3} className="px-6 py-16 text-center text-[#064e3b]/50 dark:text-slate-500 font-bold bg-white/30 dark:bg-slate-900/30">
+                      <td colSpan={3} className="px-6 py-16 text-center text-slate-400 dark:text-slate-500 font-semibold">
                         الجدول فارغ. قم بطلب الشاهد من المكتبة ومعالجته في المسودة أولاً.
                       </td>
                     </tr>
@@ -332,7 +333,7 @@ export default function ObserverView() {
               <div className="mt-6 sm:mt-8">
                 <button 
                   onClick={handleSubmitData}
-                  className="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-emerald-800 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-bold hover:shadow-[0_8px_25px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm sm:text-base"
+                  className="w-full sm:w-auto bg-[#EA580C] hover:bg-[#C2410C] text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-sm sm:text-base"
                 >
                   <UploadCloud className="w-5 h-5" />
                   رفع الجدول إلى المنسق

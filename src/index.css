@@ -5,65 +5,65 @@
 
 @layer base {
   :root {
-    --background: 44 33% 98%; /* stone-50 equivalent #fafaf9 */
-    --foreground: 160 84% 16%; /* emerald-950 */
+    --background: 210 40% 98%; /* #F8FAFC Slate 50 */
+    --foreground: 222.2 47.4% 11.2%; /* #0F172A Slate 900 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 222.2 47.4% 11.2%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222.2 47.4% 11.2%;
 
-    --primary: 218 64% 11%; /* #0A192F Deep Navy Blue HSL roughly */
-    --primary-foreground: 210 40% 98%;
+    --primary: 243.4 75.4% 58.6%; /* #4F46E5 Indigo 600 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 46 65% 52%; /* #D4AF37 Gold HSL roughly */
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 20.5 90.2% 48.2%; /* #EA580C Orange 600 */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 40% 96.1%; /* #F1F5F9 Slate 100 */
+    --muted-foreground: 215.4 16.3% 46.9%; /* #64748B Slate 500 */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 226.5 100% 96.7%; /* Indigo 50 */
+    --accent-foreground: 243.4 75.4% 58.6%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%; /* #EF4444 Red 500 */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
+    --border: 214.3 31.8% 91.4%; /* #E2E8F0 Slate 200 */
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 243.4 75.4% 58.6%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 222 47% 8%; /* #0B1120 */
+    --foreground: 210 40% 98%; /* #F8FAFC */
 
-    --card: 222.2 84% 4.9%;
+    --card: 221 41% 14%; /* #151E32 */
     --card-foreground: 210 40% 98%;
 
-    --popover: 222.2 84% 4.9%;
+    --popover: 221 41% 14%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 218 64% 11%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 238.7 83.5% 66.7%; /* #6366F1 Indigo 500 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 46 65% 52%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 20.5 90.2% 48.2%; /* #EA580C Orange 600 */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 217.2 32.6% 17.5%; /* #1E293B */
+    --muted-foreground: 215 20.2% 65.1%; /* #94A3B8 */
 
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 45%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
+    --border: 220 34% 22%; /* #26334D */
     --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --ring: 238.7 83.5% 66.7%;
   }
 }
 
@@ -78,39 +78,39 @@
 }
 
 /* ----------------------------------------------------
-   Premium Custom Scrollbar
+   Clean Subtle Custom Scrollbar (Slate)
    ---------------------------------------------------- */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(212, 175, 55, 0.05);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d97706, #f59e0b);
-  border-radius: 10px;
-  border: 2px solid #FDFBF7; /* match light background to create padding illusion */
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 2px solid #F8FAFC;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #b45309, #d97706);
+  background: #94A3B8;
 }
 
 /* Dark Mode Scrollbar */
 .dark ::-webkit-scrollbar-track {
-  background: rgba(2, 6, 23, 0.8);
+  background: transparent;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #064e3b, #d97706);
-  border: 2px solid #020617; /* match dark background */
+  background: #334155;
+  border: 2px solid #0B1120;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #065f46, #fbbf24);
+  background: #475569;
 }
 
 /* Shamela Widget Animations */

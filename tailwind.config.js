@@ -14,12 +14,12 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#0A192F", // Deep Navy Blue
+          DEFAULT: "#4F46E5", // Indigo 600
           foreground: "#FFFFFF",
         },
         secondary: {
-          DEFAULT: "#D4AF37", // Gold
-          foreground: "#000000",
+          DEFAULT: "#EA580C", // Orange 600 (Accessible with white text)
+          foreground: "#FFFFFF",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
